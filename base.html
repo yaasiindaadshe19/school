@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}ABJAD SCHOOL{% endblock %}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+{% if current_user %}
+<div class="shell">
+<aside class="sidebar">
+<a class="brand" href="{{ url_for('dashboard') }}"><span class="brand-mark">A</span><span>ABJAD <small>SCHOOL</small></span></a>
+<div class="profile"><div class="avatar">{{ current_user.name[:1]|upper }}</div><div><b>{{ current_user.name }}</b><small>{{ current_user.role|title }}</small></div></div>
+<nav>
+<a href="{{ url_for('dashboard') }}">▦ <span>Dashboard</span></a>
+<a href="{{ url_for('courses') }}">▤ <span>Courses</span></a>
+<a href="{{ url_for('assignments') }}">▣ <span>Assignments</span></a>
+{% if current_user.role in ['admin','teacher'] %}<a href="{{ url_for('submissions') }}">⇧ <span>Submissions</span></a>{% endif %}
+<a href="{{ url_for('results') }}">▥ <span>Results</span></a>
+<a href="{{ url_for('timetable') }}">◷ <span>Timetable</span></a>
+<a href="{{ url_for('announcements') }}">♢ <span>Announcements</span></a>
+{% if current_user.role == 'admin' %}<a href="{{ url_for('users') }}">♙ <span>Users</span></a>{% endif %}
+</nav>
+<div class="side-bottom"><a href="{{ url_for('logout') }}">↪ <span>Log out</span></a></div>
+</aside>
+<main class="main">
+<header class="topbar"><div><span class="eyebrow">ABJAD SCHOOL / PORTAL</span><h2>{% block heading %}Dashboard{% endblock %}</h2></div><div class="top-user"><span class="status-dot"></span> {{ current_user.name }}</div></header>
+{% else %}
+<main class="public-main">
+<header class="public-nav"><a class="brand" href="{{ url_for('home') }}"><span class="brand-mark">A</span><span>ABJAD <small>SCHOOL</small></span></a><div><a href="{{ url_for('login') }}">Sign in</a><a class="btn btn-primary" href="{{ url_for('signup') }}">Create account</a></div></header>
+{% endif %}
+{% with messages = get_flashed_messages(with_categories=true) %}{% if messages %}<div class="alerts">{% for category,message in messages %}<div class="alert {{ category }}">{{ message }}</div>{% endfor %}</div>{% endif %}{% endwith %}
+{% block content %}{% endblock %}
+{% if current_user %}</main></div>{% else %}</main>{% endif %}
+</body></html>
